@@ -66,6 +66,17 @@ footer{background:#170e09;color:#c7b8a5;padding:35px 7%;display:flex;justify-con
 .thankyou-summary{text-align:left;background:#f8f1e6;border:1px solid #e9dece;padding:18px 20px;margin:22px 0;color:#4b3a28;font-size:13px;line-height:1.9;white-space:pre-line}
 
 </style>
+
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DC42KBJC77U703IGMBF0');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+
 </head>
 
 <body>
@@ -178,6 +189,13 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
    'Address: ' + order.address + '\n' +
    'Landmark: ' + order.landmark + '\n' +
    'City: ' + order.city;
+  // Track a COD order request (not a completed/paid purchase).
+  if (window.ttq && typeof window.ttq.track === 'function') {
+   window.ttq.track('PlaceAnOrder', {
+    contents: [{ content_id: 'deep-vita-c-capsule-cream', content_name: 'Deep Vita C Capsule Cream', quantity: 1 }],
+    order_id: orderId
+   });
+  }
   document.getElementById('thankyouSummary').textContent = details;
   document.querySelector('main').style.display = 'none';
   document.getElementById('thankyouPage').classList.add('show');
