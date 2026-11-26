@@ -189,12 +189,19 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
    'Address: ' + order.address + '\n' +
    'Landmark: ' + order.landmark + '\n' +
    'City: ' + order.city;
-  // Track a COD order request (not a completed/paid purchase).
+  // Fire one Purchase event for this unique order. The same order ID is used as event_id for deduplication.
   if (window.ttq && typeof window.ttq.track === 'function') {
-   window.ttq.track('PlaceAnOrder', {
-    contents: [{ content_id: 'deep-vita-c-capsule-cream', content_name: 'Deep Vita C Capsule Cream', quantity: 1 }],
-    order_id: orderId
-   });
+   const trackedOrdersKey = 'glowRitualTikTokTrackedOrders';
+   let trackedOrders = [];
+   try { trackedOrders = JSON.parse(localStorage.getItem(trackedOrdersKey) || '[]'); } catch (_) {}
+   if (!trackedOrders.includes(orderId)) {
+    window.ttq.track('Purchase', {
+     contents: [{ content_id: 'deep-vita-c-capsule-cream', content_name: 'Deep Vita C Capsule Cream', quantity: 1 }],
+     order_id: orderId
+    }, { event_id: orderId });
+    trackedOrders.push(orderId);
+    try { localStorage.setItem(trackedOrdersKey, JSON.stringify(trackedOrders.slice(-500))); } catch (_) {}
+   }
   }
   document.getElementById('thankyouSummary').textContent = details;
   document.querySelector('main').style.display = 'none';
